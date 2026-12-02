@@ -24,6 +24,8 @@ img{max-width:100%}
   --bg:#f3f6fc; --surface:#ffffff; --ink:#1b2236; --muted:#5d6684; --line:#d9e0ef;
   --accent:#3d5fc4; --accent-ink:#ffffff; --accent-soft:#e2e9fa;
   --again:#c2412d; --hard:#a86d12; --good:#2b7a4b; --easy:#3d5fc4;
+  --c1:#3d5fc4; --c2:#0f8a7e; --c3:#a0469a;
+  --bad-bg:#fbe3df; --bad-fg:#a4321f; --mid-bg:#fbf0d4; --mid-fg:#8a5a00; --good-bg:#dcf1e3; --good-fg:#1f6b3e;
   --f-jp:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
   --f-en:"Source Serif 4",Georgia,"Times New Roman",serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
@@ -31,11 +33,15 @@ img{max-width:100%}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#10131b; --surface:#191e2a; --ink:#e6e9f2; --muted:#98a1bb; --line:#2b3245;
   --accent:#8aa4ff; --accent-ink:#0f1424; --accent-soft:#222b45;
-  --again:#ef7a66; --hard:#e0aa4e; --good:#6cc391; --easy:#8aa4ff; color-scheme:dark}}
+  --again:#ef7a66; --hard:#e0aa4e; --good:#6cc391; --easy:#8aa4ff;
+  --c1:#8aa4ff; --c2:#4fd1c1; --c3:#d88ad2;
+  --bad-bg:#3a1f1b; --bad-fg:#f19a88; --mid-bg:#3a3018; --mid-fg:#e9c46a; --good-bg:#183526; --good-fg:#7fd49e; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#10131b; --surface:#191e2a; --ink:#e6e9f2; --muted:#98a1bb; --line:#2b3245;
   --accent:#8aa4ff; --accent-ink:#0f1424; --accent-soft:#222b45;
-  --again:#ef7a66; --hard:#e0aa4e; --good:#6cc391; --easy:#8aa4ff; color-scheme:dark}
+  --again:#ef7a66; --hard:#e0aa4e; --good:#6cc391; --easy:#8aa4ff;
+  --c1:#8aa4ff; --c2:#4fd1c1; --c3:#d88ad2;
+  --bad-bg:#3a1f1b; --bad-fg:#f19a88; --mid-bg:#3a3018; --mid-fg:#e9c46a; --good-bg:#183526; --good-fg:#7fd49e; color-scheme:dark}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-jp);font-size:15px;line-height:1.7;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -88,6 +94,31 @@ ol.senses{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px
 .grades .g1{border-color:var(--again)} .grades .g1 b{color:var(--again)}
 .grades .g2 b{color:var(--hard)} .grades .g3 b{color:var(--good)} .grades .g4 b{color:var(--easy)}
 .reveal{width:100%}
+.ph{font-size:15px;margin:0;text-wrap:balance}
+.ach{display:flex;flex-direction:column;gap:12px}
+.ach-row{display:flex;flex-direction:column;gap:4px}
+.ach-head{display:flex;justify-content:space-between;align-items:baseline}
+.ach-head b{font-family:var(--f-mono);font-size:20px;font-variant-numeric:tabular-nums}
+.bar.big{height:10px;border-radius:5px}
+.bar i.c1,.sw.c1{background:var(--c1)} .bar i.c2,.sw.c2{background:var(--c2)} .bar i.c3,.sw.c3{background:var(--c3)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:baseline}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.chart svg{width:100%;height:auto;display:block}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .axis{fill:var(--muted);font-size:11px;font-family:var(--f-mono)}
+.chart .ln{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.chart .ln.c1{stroke:var(--c1)} .chart .ln.c2{stroke:var(--c2)} .chart .ln.c3{stroke:var(--c3)}
+.chart .dot.c1{fill:var(--c1)} .chart .dot.c2{fill:var(--c2)} .chart .dot.c3{fill:var(--c3)}
+table.sec th[scope=row]{font-family:var(--f-mono);color:var(--muted);font-weight:400}
+table.sec td.cell{text-align:center;border-left:2px solid var(--surface)}
+table.sec td.cell b{display:block;font-family:var(--f-mono);font-size:13px}
+table.sec td.cell small{display:block;font-family:var(--f-mono);font-size:10.5px;opacity:.8}
+.lv-bad{background:var(--bad-bg);color:var(--bad-fg)} .lv-mid{background:var(--mid-bg);color:var(--mid-fg)}
+.lv-good{background:var(--good-bg);color:var(--good-fg)} .lv-none{background:var(--bg);color:var(--muted);font-size:11px}
+.sw.lv-bad{background:var(--bad-fg)} .sw.lv-mid{background:var(--mid-fg)} .sw.lv-good{background:var(--good-fg)} .sw.lv-none{background:var(--line)}
+li.wk{gap:6px;padding-block:4px 10px}
+.wk-sent{display:flex;flex-direction:column;gap:2px;border-left:3px solid var(--accent);padding-left:10px}
+.wk-sent .en{font-family:var(--f-en);font-size:15px}
 .resume{display:flex;flex-direction:column;gap:8px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:10px 12px}
 .plan{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 .plan>div{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
@@ -132,6 +163,7 @@ ul.plain{margin:0;padding-left:1.2em}
     <h1>例文ボキャブ</h1>
     <nav aria-label="表示切替">
       <button id="nav-study" aria-pressed="true">学習</button>
+      <button id="nav-weak" aria-pressed="false">苦手</button>
       <button id="nav-progress" aria-pressed="false">進捗</button>
       <button id="nav-data" aria-pressed="false">データ</button>
     </nav>
@@ -157,7 +189,7 @@ let BAD = LS.get("vb.bad", {});           // おかしいと報告された作�
 let GENUSE = LS.get("vb.genuse", {});     // 作り置き英文ごとの出題回数
 let MISS = LS.get("vb.miss", {});        // { "sec:見出し語No": {n, last} } 浮かばなかった見出し語
 let DAYLOG = LS.get("vb.daylog", {});      // { day: {new:n, rev:n} }
-const save = () => { LS.set("vb.progress", PROG); LS.set("vb.daylog", DAYLOG); LS.set("vb.miss", MISS); LS.set("vb.bad", BAD); LS.set("vb.genuse", GENUSE); };
+const save = () => { if (typeof recordHistory === "function") setTimeout(recordHistory, 0); LS.set("vb.progress", PROG); LS.set("vb.daylog", DAYLOG); LS.set("vb.miss", MISS); LS.set("vb.bad", BAD); LS.set("vb.genuse", GENUSE); };
 
 const POS = {"動":"動詞","名":"名詞","形":"形容詞","副":"副詞","前":"前置詞","接":"接続詞","助":"助動詞","感":"感嘆詞","代":"代名詞","頭":"接頭語","尾":"接尾語","構":"構文","定":"定型表現"};
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -178,18 +210,12 @@ function watchStop(){
 }
 function playSentence(sec, sid, text){
   const src = audioSrc(sec, sid);
-  if (!src){ speak(text); return; }
+  if (!src) return;   // CDの音声がない文は再生しない（端末の読み上げは使わない）
   const [, a, b] = TIMES[sid];
   const start = () => { player.currentTime = Math.max(0, a - 0.3); stopAt = b;   // 頭が切れないよう0.3秒前の無音から
-    player.play().then(() => requestAnimationFrame(watchStop)).catch(() => { stopAt = null; toast("音声を再生できませんでした。読み上げで代用します"); speak(text); }); };
+    player.play().then(() => requestAnimationFrame(watchStop)).catch(err => { stopAt = null; if (!["NotAllowedError","AbortError"].includes(err?.name)) toast("音声を再生できませんでした"); }); };   // 自動再生が許可されないときは「もう一度聞く」で再生
   if (player.src !== src){ player.src = src; player.preload = "auto"; player.addEventListener("loadedmetadata", start, {once:true}); player.load(); }
   else start();
-}
-function speak(text){
-  try{
-    const u = new SpeechSynthesisUtterance(String(text).replace(/\.\.\.|[¹²~]|\([^)]*\)/g," ").replace(/\s+/g," "));
-    u.lang = "en-US"; u.rate = 0.95; speechSynthesis.cancel(); speechSynthesis.speak(u);
-  }catch(e){ toast("この端末では読み上げが使えません"); }
 }
 
 /* ---------- card generation ---------- */
@@ -313,7 +339,8 @@ function saveSession(){
   LS.set("vb.session", {phase: session.phase, secs: session.secs, q: session.q.map(c => c.id), i: session.i,
     budget: session.budget, elapsed: Math.round((Date.now() - session.start) / 1000), day: today()});
 }
-const savedSession = () => { const s = LS.get("vb.session", null); return s && s.q && s.i < s.q.length ? s : null; };
+// 中断データは同じ日のうちだけ有効。日が変わったら破棄して、その日の学習を新しく始める
+const savedSession = () => { const s = LS.get("vb.session", null); return s && s.q && s.i < s.q.length && s.day === today() ? s : null; };
 function resumeSession(){
   const sv = savedSession(); if (!sv) return;
   const all = new Map(buildCards().map(c => [c.id, c]));
@@ -352,12 +379,13 @@ function endPhase1(){
 /* ---------- views ---------- */
 const view = document.getElementById("view");
 let current = "study";
-function go(v){ current = v; ["study","progress","data"].forEach(n => document.getElementById("nav-"+n).setAttribute("aria-pressed", n === v)); render(); }
-["study","progress","data"].forEach(n => document.getElementById("nav-"+n).onclick = () => go(n));
+function go(v){ current = v; ["study","weak","progress","data"].forEach(n => document.getElementById("nav-"+n).setAttribute("aria-pressed", n === v)); render(); }
+["study","weak","progress","data"].forEach(n => document.getElementById("nav-"+n).onclick = () => go(n));
 
 function render(){
   if (LOAD !== "ok" || !Object.keys(DATA).length) return renderEmpty();
   if (current === "study") return session ? renderCard() : renderHome();
+  if (current === "weak") return renderWeak();
   if (current === "progress") return renderProgress();
   renderData();
 }
@@ -433,7 +461,7 @@ function renderHome(){
     rs.onclick = () => document.getElementById("dbgConfirm").hidden = false;
     document.getElementById("dbgResetNo").onclick = () => document.getElementById("dbgConfirm").hidden = true;
     document.getElementById("dbgResetYes").onclick = () => {
-      PROG = {}; MISS = {}; GENUSE = {}; DAYLOG = {}; DAYOFF = 0;
+      PROG = {}; MISS = {}; GENUSE = {}; DAYLOG = {}; DAYOFF = 0; HIST = {}; LS.set("vb.hist", HIST);
       LAP = {next:1, lap:1, doneDay:null, lastSecs:[]}; AVG = {sent:12, s3:12};
       save(); saveLap(); LS.set("vb.dayOffset", 0); session = null; saveSession();
       toast("履歴をクリアして最初の状態に戻しました"); renderHome();
@@ -446,11 +474,51 @@ function renderHome(){
   const ex = document.getElementById("extra"); if (ex) ex.onclick = () => startSession(false);
 }
 
-// 例文中の見出し語を青で示す
+// 例文中で見出し語（と、例文で使われている青字の熟語）に当たる部分を探す
+const PLACE = new Set(["a","b","~","one's","oneself","do","doing","sb","sth","someone","something","...","(...)"]);
+function phraseTokens(word){
+  // 先頭の別形（"let go of.../let ... go"）ごとに、必須語と省略可能語に分ける
+  return word.replace(/[¹²³⁴]/g,"").split("/").map(alt => {
+    const opt = [];
+    const req = alt.replace(/\(([^)]*)\)/g, (m, x) => { opt.push(...x.split(/\s+/)); return " "; })
+      .replace(/\.\.\./g," ").split(/\s+/).map(t => t.trim()).filter(Boolean)
+      .map(t => t.toLowerCase().replace(/[.!?,]$/,"").replace(/[´`ˊ]/g,"").normalize("NFD").replace(/[̀-ͯ]/g,""));
+    return {req: req.filter(t => !PLACE.has(t)).map(t => t.split(/\[|\]/).filter(Boolean)), opt: opt.map(t=>t.toLowerCase()).filter(t => t && !PLACE.has(t) && t !== "...")};
+  });
+}
+function sentenceWords(en){
+  const out = []; const re = /[A-Za-z][A-Za-z'’-]*/g; let m;
+  while ((m = re.exec(en))) out.push({w: m[0].toLowerCase().replace(/’/g,"'"), a: m.index, b: m.index + m[0].length});
+  return out;
+}
+function highlightRanges(s){
+  const W = sentenceWords(s.en), ranges = [];
+  for (const e of s.entries){
+    const i = s.en.indexOf(e.surface); if (i < 0) continue;
+    ranges.push([i, i + e.surface.length]);
+    const inSurf = new Set(e.surface.toLowerCase().split(/[^a-z'-]+/).filter(Boolean));
+    const endIdx = W.findIndex(x => x.a >= i + e.surface.length); if (endIdx < 0) continue;
+    const words = [e.word, ...(e.related||[]).filter(r => r.senses.some(x => x.rank === "key")).map(r => r.word)];
+    for (const word of words){
+      for (const alt of phraseTokens(word)){
+        let k = endIdx; const add = [];
+        for (const choices of alt.req.slice(1)){            // 先頭語は surface に含まれる
+          if (choices.some(c => inSurf.has(c))) continue;
+          let hit = -1;
+          for (let j = k; j < Math.min(W.length, k + 6); j++) if (choices.includes(W[j].w)){ hit = j; break; }
+          if (hit < 0){ add.length = 0; break; }
+          add.push([W[hit].a, W[hit].b]); k = hit + 1;
+        }
+        if (add.length){ ranges.push(...add); break; }
+      }
+    }
+  }
+  ranges.sort((x,y) => x[0]-y[0]);
+  return ranges;
+}
+// 例文中の見出し語（離れた熟語の後半や、例文で使われている青字の熟語も含む）を青で示す
 function markSentence(s){
-  const en = s.en, ranges = [];
-  s.entries.forEach(e => { const i = en.indexOf(e.surface); if (i >= 0) ranges.push([i, i + e.surface.length]); });
-  ranges.sort((a,b) => a[0] - b[0]);
+  const en = s.en, ranges = highlightRanges(s);
   let out = "", pos = 0;
   for (const [a,b] of ranges){ if (a < pos) continue; out += esc(en.slice(pos, a)) + `<mark>${esc(en.slice(a, b))}</mark>`; pos = b; }
   return out + esc(en.slice(pos));
@@ -469,7 +537,7 @@ function prompt(c){
       for (const [a,b] of ranges){ if (a < pos) continue; html += esc(it.en.slice(pos, a)) + `<mark>${esc(it.en.slice(a, b))}</mark>`; pos = b; }
       html += esc(it.en.slice(pos));
       return `<div class="sent gen"><div class="en">${html}</div></div>
-              <div class="row"><button class="speak" data-say="${esc(it.en)}">▶ 読み上げ</button><span class="hint muted small">和訳が頭に浮かびますか？</span></div>`;
+              <div class="row"><span class="hint muted small">和訳が頭に浮かびますか？</span></div>`;
     }
     case "sent":
       return `<div class="sent"><div class="en">${markSentence(c.s)}</div></div>
@@ -493,7 +561,7 @@ function prompt(c){
 }
 
 function headBlock(w, pron, kana){
-  return `<div class="row"><span class="word">${esc(w)}</span><button class="speak" data-say="${esc(w)}">▶ 発音</button></div>
+  return `<div class="row"><span class="word">${esc(w)}</span></div>
     ${pron ? `<div class="pron">[${esc(pron)}] ${kana ? `<span class="small">（${esc(kana)}）</span>` : ""}</div>` : ""}`;
 }
 function answer(c){
@@ -573,11 +641,13 @@ function renderCard(){
     ${prompt(c)}
     ${session.stage !== "q" ? `<div class="ans">${answer(c)}</div>` : ""}
     ${actions}
-    <div class="row"><button class="btn small" id="quit">中断する</button>${!st ? `<span class="chip">新規</span>` : st.last === "ng" ? `<span class="miss">前回NG</span>` : ""}</div>
+    <div class="row"><button class="btn small" id="prev" ${session.i === 0 ? "disabled" : ""}>← 前へ</button><button class="btn small" id="next">次へ →</button><button class="btn small" id="quit" style="margin-left:auto">中断する</button>${!st ? `<span class="chip">新規</span>` : st.last === "ng" ? `<span class="miss">前回NG</span>` : ""}</div>
   </section>`;
-  view.querySelectorAll("[data-say]").forEach(b => b.onclick = () => speak(b.dataset.say));
   const $ = id => document.getElementById(id);
   if ($("replay")) $("replay").onclick = () => playSentence(c.sec, c.s.id, c.s.en);
+  // 前へ：1つ前のカードに戻る（答え直すと記録は上書き）。次へ：判定せずに飛ばす
+  $("prev").onclick = () => { if (session.i > 0){ try{ player.pause(); }catch(e){} session.i--; session.stage = "q"; session.picked = new Set(); session.played = -1; renderCard(); } };
+  $("next").onclick = () => { try{ player.pause(); }catch(e){} advance(); };
   view.querySelectorAll("[data-sent]").forEach(b => b.onclick = () => playSentence(c.sec, c.s.id, c.s.en));
   if ($("reveal")) $("reveal").onclick = reveal;
   if ($("ok")) $("ok").onclick = () => gradeSent(true);
@@ -659,48 +729,106 @@ document.addEventListener("keydown", ev => {
   else if ((c.step === 3 || c.kind === "hw") && session.stage === "a" && /^[12]$/.test(ev.key)) grade(ev.key === "2");
 });
 
+/* ---------- 達成度 ---------- */
+// 例文：最後の判定が OK。見出し語：例文を解いたことがあり、いま「苦手」でない（浮かばなかったあと、苦手カードで OK になっていれば克服扱い）。
+// 派生語・関連語など：STEP3 カードの最後の判定が OK。
+function isWeak(sec, no){
+  const m = MISS[`${sec}:${no}`]; if (!m) return false;
+  const st = PROG[`${sec}:${no}:hw`];
+  return !st || st.last === "ng" || m.last > st.day;
+}
+function computeStats(){
+  const per = {}, cards = buildCards();
+  const z = () => ({sent:[0,0,0], hw:[0,0,0], rel:[0,0,0]});   // [OK数, 全体, 着手数]
+  const tot = z();
+  const add = (sec, k, ok, tried) => { (per[sec] ||= z())[k][0] += ok; per[sec][k][1]++; per[sec][k][2] += tried; tot[k][0] += ok; tot[k][1]++; tot[k][2] += tried; };
+  for (const sec of loadedSecs()) for (const s of DATA[sec].sentences){
+    const st = PROG[`${sec}:s${s.id}`];
+    add(sec, "sent", st?.last === "ok" ? 1 : 0, st ? 1 : 0);
+    for (const e of s.entries) add(sec, "hw", st && !isWeak(sec, e.no) ? 1 : 0, st ? 1 : 0);
+  }
+  for (const c of cards) if (c.step === 3) add(c.sec, "rel", PROG[c.id]?.last === "ok" ? 1 : 0, PROG[c.id] ? 1 : 0);
+  return {tot, per};
+}
+const pctOf = ([ok, all]) => all ? Math.round(ok / all * 1000) / 10 : 0;
+// 日ごとの達成度を記録して推移グラフに使う
+let HIST = LS.get("vb.hist", {});
+function recordHistory(){
+  try{ const {tot} = computeStats(); HIST[today()] = {s: pctOf(tot.sent), h: pctOf(tot.hw), r: pctOf(tot.rel)}; LS.set("vb.hist", HIST); }catch(e){}
+}
+const LEVEL = p => p >= 100 ? "lv-good" : p > 70 ? "lv-mid" : "lv-bad";   // 〜70% 赤 / 〜99% 黄 / 100% 緑
+const CAT = [["sent","例文","c1"],["hw","見出し語","c2"],["rel","派生語・関連語など","c3"]];
+
+function historyChart(){
+  const days = Object.keys(HIST).map(Number).sort((a,b)=>a-b).slice(-60);
+  if (!days.length) return `<p class="muted small" style="margin:0">学習すると、日ごとの達成度がここにグラフで表示されます。</p>`;
+  const W = 360, H = 190, L = 36, R = 10, T = 10, B = 24;
+  const x = i => days.length === 1 ? (L + W - R) / 2 : L + (W - L - R) * i / (days.length - 1);
+  const y = v => T + (H - T - B) * (1 - v / 100);
+  let g = "";
+  for (const v of [0, 25, 50, 75, 100]) g += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${L-6}" y="${y(v)+4}" class="axis" text-anchor="end">${v}%</text>`;
+  const ticks = days.length <= 7 ? days.map((d,i)=>i) : [0, Math.floor((days.length-1)/2), days.length-1];
+  for (const i of ticks) g += `<text x="${x(i)}" y="${H-8}" class="axis" text-anchor="middle">${dayLabel(days[i])}</text>`;
+  const keys = {sent:"s", hw:"h", rel:"r"};
+  for (const [k, , cls] of CAT){
+    const pts = days.map((d,i) => `${x(i).toFixed(1)},${y(HIST[d][keys[k]] || 0).toFixed(1)}`);
+    if (days.length > 1) g += `<polyline points="${pts.join(" ")}" class="ln ${cls}"/>`;
+    const last = pts[pts.length-1].split(",");
+    g += `<circle cx="${last[0]}" cy="${last[1]}" r="4" class="dot ${cls}"/>`;
+  }
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="達成度の推移">${g}</svg></div>
+    <div class="legend">${CAT.map(([k,label,cls]) => `<span><i class="sw ${cls}"></i>${label}</span>`).join("")}</div>
+    ${days.length === 1 ? `<p class="muted small" style="margin:0">2日分以上たまると、線で推移が見えるようになります。</p>` : ""}`;
+}
+
 function renderProgress(){
-  const cards = buildCards();
-  const secs = Object.keys(DATA).map(Number).sort((a,b)=>a-b);
-  const pct = (a,b) => b ? Math.round(a / b * 100) : 0;
-  const rows = secs.map(sec => {
-    const cs = cards.filter(c => c.sec === sec);
-    const s1 = cs.filter(c => c.step === 1), s3 = cs.filter(c => c.step === 3);
-    const ok = arr => arr.filter(c => PROG[c.id]?.last === "ok").length;
-    const entries = DATA[sec].sentences.reduce((n,s) => n + s.entries.length, 0);
-    return `<tr><td>${sec}</td><td>${entries}</td>
-      <td><div class="bar"><i style="width:${pct(ok(s1), s1.length)}%"></i></div></td><td class="num">${ok(s1)}/${s1.length}</td>
-      <td><div class="bar"><i style="width:${pct(ok(s3), s3.length)}%"></i></div></td><td class="num">${ok(s3)}/${s3.length}</td></tr>`;
-  }).join("");
-  const words = new Set();
-  secs.forEach(sec => DATA[sec].sentences.forEach(s => s.entries.forEach(e => {
-    words.add(e.word);
-    (e.related||[]).forEach(r => !r.word.startsWith("*") && words.add(r.word + "|" + r.pos));
-    const sw = x => { live(x.syn).forEach(w=>words.add(w)); (x.ant||[]).forEach(a=>live(a.w).forEach(w=>words.add(w))); };
-    e.senses.forEach(sw); (e.related||[]).forEach(r => r.senses.forEach(sw));
-  })));
-  const loadedSentences = secs.reduce((n, s) => n + DATA[s].sentences.length, 0);
+  const {tot, per} = computeStats();
+  const cell = (v) => {
+    if (!v[2]) return `<td class="cell lv-none">未着手<small>${v[1]}</small></td>`;
+    const p = pctOf(v);
+    return `<td class="cell ${LEVEL(p)}"><b>${Math.floor(p)}%</b><small>${v[0]}/${v[1]}</small></td>`;
+  };
+  const rows = loadedSecs().map(sec => `<tr><th scope="row">${sec}</th>${CAT.map(([k]) => cell(per[sec][k])).join("")}</tr>`).join("");
   view.innerHTML = `<section class="panel">
-    <div class="stats">
-      <div class="stat"><span>取り込んだ例文</span><b>${loadedSentences}<span class="small muted"> / ${META?.totals?.sentences || loadedSentences}</span></b></div>
-      <div class="stat"><span>取り込んだ語彙</span><b>${words.size}</b></div>
-      <div class="stat"><span>前回OKのカード</span><b>${cards.filter(c => PROG[c.id]?.last === "ok").length}</b></div>
+    <h2 class="ph">達成状況</h2>
+    <div class="ach">${CAT.map(([k,label,cls]) => { const p = pctOf(tot[k]); return `
+      <div class="ach-row"><div class="ach-head"><span><i class="sw ${cls}"></i>${label}</span><b>${p}%</b></div>
+        <div class="bar big"><i class="${cls}" style="width:${p}%"></i></div>
+        <span class="small muted">${tot[k][0].toLocaleString()} / ${tot[k][1].toLocaleString()}（着手 ${tot[k][2].toLocaleString()}）</span></div>`; }).join("")}
     </div>
-    <p class="muted small">それぞれ、最後に解いたときに OK だった数です。</p>
-    <div class="tbl"><table><thead><tr><th>SECTION</th><th>見出し語</th><th colspan="2">STEP1 例文</th><th colspan="2">STEP3 派生・関連・同意・反意</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="muted small" style="margin:0">例文と派生語・関連語などは、最後に解いたときに OK だった数。見出し語は、例文を解いたことがあり、いま「苦手」になっていない数です。</p>
   </section>
   <section class="panel">
-    <h2 style="font-size:15px;margin:0">浮かばなかった見出し語</h2>
-    ${weakList()}
+    <h2 class="ph">推移</h2>
+    ${historyChart()}
+  </section>
+  <section class="panel">
+    <h2 class="ph">Section ごと</h2>
+    <div class="legend"><span><i class="sw lv-bad"></i>〜70%</span><span><i class="sw lv-mid"></i>71〜99%</span><span><i class="sw lv-good"></i>100%</span><span><i class="sw lv-none"></i>未着手</span></div>
+    <div class="tbl"><table class="sec"><thead><tr><th>SECTION</th><th>例文</th><th>見出し語</th><th>派生語など</th></tr></thead><tbody>${rows}</tbody></table></div>
   </section>`;
 }
-function weakList(){
-  const rows = Object.entries(MISS).sort((a,b) => b[1].n - a[1].n || b[1].last - a[1].last).slice(0, 30).map(([k,v]) => {
+
+/* ---------- 苦手タブ ---------- */
+function renderWeak(){
+  const list = Object.entries(MISS).map(([k,v]) => {
     const [sec, no] = k.split(":").map(Number);
     const s = DATA[sec]?.sentences.find(s => s.entries.some(e => e.no === no)); const e = s?.entries.find(e => e.no === no);
-    return e ? `<li><span class="num">□${no}</span><span class="en-list"><b>${esc(e.word)}</b></span><span>${esc(keySense(e).ja)}</span><span class="miss">×${v.n}</span></li>` : "";
-  }).join("");
-  return rows ? `<ul class="hw">${rows}</ul>` : `<p class="muted small" style="margin:0">例文で NG を押したときに選んだ見出し語が、回数の多い順にここに並びます。</p>`;
+    return e ? {sec, no, s, e, n: v.n, last: v.last, weak: isWeak(sec, no)} : null;
+  }).filter(Boolean).sort((a,b) => b.n - a.n || b.last - a.last);
+  const item = x => `<li class="wk">
+      <div class="hw-main"><span class="num">□${x.no}</span><span class="en-list"><b>${esc(x.e.word)}</b></span><span class="${blueRelated(x.e).length ? "" : "key"}">${esc(keySense(x.e).ja)}</span><span class="miss">×${x.n}</span></div>
+      ${blueLines(x.e)}
+      <div class="wk-sent"><span class="en">${markSentence(x.s)}</span><span class="small muted">${esc(x.s.ja)}</span></div>
+      <div class="small muted">Section ${x.sec}・例文 ${x.s.id}・最後に浮かばなかった日 ${dayLabel(x.last)}</div>
+    </li>`;
+  const weak = list.filter(x => x.weak), done = list.filter(x => !x.weak);
+  view.innerHTML = `<section class="panel">
+    <h2 class="ph">苦手な見出し語 <span class="muted small">${weak.length}語</span></h2>
+    <p class="muted small" style="margin:0">例文で NG を押したときに「浮かばなかった」と選んだ見出し語です。その Section の日の②で先頭に出題され、OK になると下の「克服した見出し語」に移ります。</p>
+    ${weak.length ? `<ul class="hw">${weak.map(item).join("")}</ul>` : `<p class="small" style="margin:0">今は苦手な見出し語はありません。</p>`}
+  </section>
+  ${done.length ? `<section class="panel"><h2 class="ph">克服した見出し語 <span class="muted small">${done.length}語</span></h2><ul class="hw">${done.map(item).join("")}</ul></section>` : ""}`;
 }
 
 function renderData(){
@@ -711,6 +839,7 @@ function renderData(){
     <p class="muted small" style="margin:0">データはこの端末の中だけに保存されています。新しい vocab-data.pack を受け取ったら、入れ直してください。学習記録はそのまま残ります。</p>
     <label class="btn" for="repack" style="text-align:center">データを入れ直す</label><input type="file" id="repack" hidden>
     <span class="small muted" id="repackMsg"></span>
+    <span class="small muted">アプリのバージョン：${APP_VERSION}</span>
   </section>
   <section class="panel">
     <h2 style="font-size:15px;margin:0">設定</h2>
@@ -737,7 +866,7 @@ function renderData(){
     catch(e){ msg.textContent = e.message === "format" ? "vocab-data.pack ではないようです" : "保存できませんでした。空き容量を確認してください"; }
   };
   const bk = document.getElementById("backup");
-  bk.value = JSON.stringify({progress: PROG, settings: SET, miss: MISS, lap: LAP, avg: AVG, bad: BAD, genuse: GENUSE});
+  bk.value = JSON.stringify({progress: PROG, settings: SET, miss: MISS, lap: LAP, avg: AVG, bad: BAD, genuse: GENUSE, hist: HIST});
   document.getElementById("npd").onchange = ev => { SET.newPerDay = Math.max(0, +ev.target.value || 0); LS.set("vb.settings", SET); };
   const num = (id, key, min) => document.getElementById(id).onchange = ev => { SET[key] = Math.max(min, +ev.target.value || min); LS.set("vb.settings", SET); };
   num("mn","minutes",5); num("spd","secsPerDay",1); num("xm","extraMinutes",1);
@@ -749,7 +878,7 @@ function renderData(){
   document.getElementById("doRestore").onclick = () => {
     try{
       const j = JSON.parse(document.getElementById("restore").value);
-      PROG = j.progress || {}; MISS = j.miss || {}; BAD = j.bad || {}; GENUSE = j.genuse || {}; if (j.lap) LAP = j.lap; if (j.avg) AVG = j.avg; saveLap(); SET = Object.assign(SET, j.settings || {});
+      PROG = j.progress || {}; MISS = j.miss || {}; BAD = j.bad || {}; GENUSE = j.genuse || {}; HIST = j.hist || {}; LS.set("vb.hist", HIST); if (j.lap) LAP = j.lap; if (j.avg) AVG = j.avg; saveLap(); SET = Object.assign(SET, j.settings || {});
       save(); LS.set("vb.settings", SET); toast("学習記録を復元しました"); renderData();
     }catch(e){ toast("貼り付けた内容を読めませんでした。バックアップ全体をコピーしたか確認してください"); }
   };
@@ -811,8 +940,21 @@ async function importPack(file, onStep){
 }
 
 /* ---------- オフライン対応 ---------- */
-if ("serviceWorker" in navigator && location.protocol !== "file:")
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+const APP_VERSION = "2026.12.02b";
+// 更新の確認：起動時と、ホーム画面アプリが前面に戻ったときに新しい版を探す。
+// 新しい版に切り替わったら、学習中でなければ画面を読み込み直す（学習中なら次にホームへ戻ったとき）。
+if ("serviceWorker" in navigator && location.protocol !== "file:"){
+  let reg = null, pendingReload = false;
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js", {updateViaCache: "none"})
+    .then(r => { reg = r; r.update().catch(() => {}); }).catch(() => {}));
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg?.update().catch(() => {}); });
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController) return;                      // 初回インストール時は読み込み直さない
+    if (session) pendingReload = true; else location.reload();
+  });
+  setInterval(() => { if (pendingReload && !session) location.reload(); }, 2000);
+}
 
 render();
 loadData();
